@@ -129,7 +129,17 @@ function demoChatResponse(payload: any) {
 
   let sources = [`Sample: ${cert} Study Notes`, 'Sample: AWS Well-Architected Summary']
 
-  if (query.includes('s3') || query.includes('storage')) {
+  if (
+    query.includes('s3') &&
+    (query.includes('private') || query.includes('nat') || query.includes('endpoint') || query.includes('gateway'))
+  ) {
+    response =
+      'To reach Amazon S3 from EC2 instances in a private subnet without a NAT gateway:\n\n' +
+      '• Create an S3 Gateway VPC Endpoint in the same VPC and associate it with the private subnet route table (AWS adds a prefix-list route automatically).\n' +
+      '• Traffic stays on the AWS private network with zero NAT gateway hourly or per-GB data-processing charges.\n' +
+      '• Restrict bucket access to that endpoint with an aws:SourceVpce condition in the S3 bucket policy, and enforce TLS via aws:SecureTransport.'
+    sources = ['Sample: SAA VPC Networking Notes', 'Sample: AWS S3 Security Notes']
+  } else if (query.includes('s3') || query.includes('storage')) {
     response =
       'For Amazon S3 exam scenarios:\n\n' +
       '• Use S3 Intelligent-Tiering when access patterns are unpredictable.\n' +
