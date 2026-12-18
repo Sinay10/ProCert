@@ -127,7 +127,7 @@ function demoChatResponse(payload: any) {
     `• Prefer managed services (Cognito, DynamoDB, S3, API Gateway) to reduce operational overhead.\n` +
     `• Watch for exam keywords like "lowest operational overhead" (serverless/managed) vs "most cost-effective" (S3 lifecycle/Spot/Gateway endpoints).`
 
-  let sources = [`${cert} Exam Guide.pdf`, 'AWS Well-Architected Summary.pdf']
+  let sources = [`Sample: ${cert} Study Notes`, 'Sample: AWS Well-Architected Summary']
 
   if (query.includes('s3') || query.includes('storage')) {
     response =
@@ -135,25 +135,25 @@ function demoChatResponse(payload: any) {
       '• Use S3 Intelligent-Tiering when access patterns are unpredictable.\n' +
       '• Use S3 Gateway VPC Endpoints to reach S3 privately from private subnets without NAT gateway charges.\n' +
       '• Enforce TLS with an aws:SecureTransport bucket policy and Block Public Access at the bucket/account level.'
-    sources = ['SAA Storage & S3 Study Guide.pdf', 'AWS S3 Security Best Practices.pdf']
-  } else if (query.includes('vpc') || query.includes('network')) {
+    sources = ['Sample: SAA Storage & S3 Notes', 'Sample: AWS S3 Security Notes']
+  } else if (query.includes('vpc') || query.includes('network') || query.includes('security group') || query.includes('nacl')) {
     response =
       'For VPC networking on AWS certifications:\n\n' +
       '• VPC Peering is non-transitive—use AWS Transit Gateway for hub-and-spoke multi-VPC topologies.\n' +
-      '• Security Groups are stateful (return traffic allowed automatically); Network ACLs are stateless and evaluate numbered rules in order.\n' +
+      '• Security Groups are stateful (return traffic allowed automatically) and operate at the ENI/instance level; Network ACLs are stateless, evaluate numbered rules in order, and operate at the subnet level.\n' +
       '• Use Interface Endpoints (AWS PrivateLink) for services like Bedrock/SQS and Gateway Endpoints for S3/DynamoDB.'
-    sources = ['SAA VPC Networking Guide.pdf', 'ANS Hybrid Connectivity Notes.pdf']
+    sources = ['Sample: SAA VPC Networking Notes', 'Sample: ANS Hybrid Connectivity Notes']
   } else if (query.includes('lambda') || query.includes('serverless')) {
     response =
       'For AWS Lambda & serverless design:\n\n' +
       '• Use Provisioned Concurrency to eliminate cold starts; Reserved Concurrency caps max scale and protects downstream databases.\n' +
       '• Keep Lambda outside a VPC unless it needs private subnet access (e.g., RDS) to avoid ENI/NAT overhead.\n' +
       '• Package shared dependencies in Lambda Layers built for manylinux2014_x86_64.'
-    sources = ['DVA Serverless Architecture Notes.pdf', 'Lambda Performance Tuning.pdf']
+    sources = ['Sample: DVA Serverless Notes', 'Sample: Lambda Performance Notes']
   }
 
   if (mode === 'enhanced') {
-    sources = [...sources, 'AWS General Knowledge']
+    sources = [...sources, 'Sample: General AWS Context']
   }
 
   return {

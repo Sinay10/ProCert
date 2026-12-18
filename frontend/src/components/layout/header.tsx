@@ -19,10 +19,12 @@ const navigation = [
   { name: 'Achievements', href: '/achievements' },
 ]
 
+const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true'
+
 const PAGE_META: Record<string, { title: string; code?: string }> = {
   '/dashboard': { title: 'Overview' },
-  '/chat': { title: 'AI Tutor', code: 'RAG + Bedrock' },
-  '/quizzes': { title: 'Practice Quizzes', code: 'Adaptive' },
+  '/chat': { title: 'AI Tutor', code: IS_DEMO_MODE ? 'Sample Demo' : 'RAG + Bedrock' },
+  '/quizzes': { title: 'Practice Quizzes', code: IS_DEMO_MODE ? 'Sample Demo' : 'Adaptive' },
   '/progress': { title: 'Learning Progress' },
   '/study-path': { title: 'Study Path' },
   '/resources': { title: 'Certification Resources' },

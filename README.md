@@ -2,12 +2,14 @@
 
 Serverless RAG study platform for AWS certification preparation. Upload exam guides and practice question PDFs to S3 to index them into OpenSearch Serverless, ask certification-scoped questions powered by Amazon Bedrock, generate adaptive quizzes, and track exam readiness in a Next.js web app.
 
-*Originally built in summer 2025 during my AWS Professional Services internship as an internal tool for AWS engineers preparing for certifications. Refactored in December 2026 for public release with offline unit tests, a single-bucket CDK stack, and a standalone demo.*
+*Originally built in summer 2025 during my AWS Professional Services internship as an internal tool for AWS engineers preparing for certifications. Refactored in December 2026 for public release with offline unit tests, a single-bucket CDK stack, and a standalone demo (see [docs/cleanup-2026-12.md](docs/cleanup-2026-12.md) for the bugs found and fixed).*
 
 [![CI](https://github.com/Sinay10/ProCert/actions/workflows/ci.yml/badge.svg)](https://github.com/Sinay10/ProCert/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/demo-live%20on%20Vercel-000000?logo=vercel)](https://procert-omega.vercel.app)
 
-> **Interactive demo:** Try the live frontend in standalone Demo Mode at **[procert-omega.vercel.app](https://procert-omega.vercel.app)** (RAG chat, 5-question AWS practice quizzes with scoring, progress analytics, study paths, and resources—no login required).
+> **Interactive UI demo (sample data):** Preview the frontend at **[procert-omega.vercel.app](https://procert-omega.vercel.app)** in standalone Demo Mode. All chat answers, document citations, practice quizzes, and analytics in the demo are pre-written sample data running in the browser—no live Bedrock model or AWS backend is deployed.
+
+**Where to look (core engineering):** [`procert_infrastructure/procert_infrastructure_stack.py`](procert_infrastructure/procert_infrastructure_stack.py) (CDK stack & IAM), [`lambdas/chatbot/main.py`](lambdas/chatbot/main.py) (RAG retrieval & Bedrock chat), [`lambdas/ingestion/main.py`](lambdas/ingestion/main.py) (S3 PDF ingestion pipeline), and [`tests/unit/test_stack.py`](tests/unit/test_stack.py) (CloudFormation security & template assertions).
 
 ![Chat interface](assets/screenshots/chatbot-interface.png)
 
@@ -45,7 +47,7 @@ flowchart LR
 3. **Adaptive Quizzes, Progress & Recommendations (`lambdas/quiz`, `lambdas/progress`, `lambdas/recommendation`):** Builds quizzes weighted toward weak topics, scores submissions server-side, tracks mastery and achievements, and computes personalized study paths.
 4. **Infrastructure (`procert_infrastructure/`):** Single AWS CDK (Python) stack provisioning one encrypted, prefix-routed S3 bucket, 6 PITR-enabled DynamoDB tables, Cognito User Pool, OpenSearch Serverless vector collection + index setup custom resource, 7 Python 3.11 Lambdas, 2 Lambda layers, and a throttled API Gateway REST API.
 
-See [docs/architecture.md](docs/architecture.md) for resource, IAM, and access-control details.
+See [docs/architecture.md](docs/architecture.md) for resource, IAM, and access-control details, and [docs/cleanup-2026-12.md](docs/cleanup-2026-12.md) for the December 2026 refactor log and bugs fixed.
 
 ## Repository layout
 
@@ -57,7 +59,7 @@ layers/ml/                Requirements for the numpy / scikit-learn Lambda layer
 frontend/                 Next.js 14 + TypeScript + Tailwind + NextAuth web app (supports standalone Demo Mode)
 eval/ & scripts/          Sample AWS certification Q&A set and k-NN retrieval evaluation script
 tests/                    Pytest unit & CDK template assertion tests (offline via moto)
-docs/                     Architecture reference
+docs/                     Architecture reference and December 2026 cleanup notes
 ```
 
 ## Local development & verification
@@ -93,7 +95,7 @@ GitHub Actions runs both the backend (`ruff`, `pytest`, `cdk synth`) and fronten
 ## Deployment
 
 ### Frontend demo (zero AWS cost)
-Deploy the `frontend/` directory on Vercel (Hobby tier) with `NEXT_PUBLIC_DEMO_MODE=true` to host a static interactive preview with client-side sample quizzes, RAG chat, progress analytics, and study paths—no AWS backend or ongoing cloud bill required.
+Deploy the `frontend/` directory on Vercel (Hobby tier) with `NEXT_PUBLIC_DEMO_MODE=true` to host a static UI preview backed by client-side sample data (pre-written chat examples, sample quizzes, mock progress analytics, and study paths)—no live LLM, AWS backend, or ongoing cloud bill.
 
 ### Full AWS stack
 Prerequisites: an AWS account with Bedrock model access enabled for the configured embedding and chat models, AWS CLI credentials, Node.js 20+, and Docker (for Linux `x86_64` Lambda dependency bundling).

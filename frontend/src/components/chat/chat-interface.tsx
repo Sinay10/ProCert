@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { ChatMessage, ChatRequest, ChatResponse, Conversation } from '@/types/api'
-import { apiClient, API_ENDPOINTS } from '@/lib/api-client'
+import { apiClient, API_ENDPOINTS, isDemoMode } from '@/lib/api-client'
 import { MessageList } from './message-list'
 import { MessageInput } from './message-input'
 import { ModeSelector } from './mode-selector'
@@ -214,6 +214,18 @@ export function ChatInterface({ className, initialCertification = '' }: ChatInte
           </Button>
         </div>
       </div>
+
+      {/* Sample Demo Disclosure */}
+      {isDemoMode() && (
+        <div className="px-4 py-2 border-b border-secondary-200/80 bg-warning-50/70 text-xs text-warning-900 flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-warning-600 flex-shrink-0" />
+          <span>
+            <strong className="font-medium">Sample demo mode:</strong> Answers and document
+            citations below are pre-written examples running locally in your browser—no live Bedrock
+            model or OpenSearch index is called.
+          </span>
+        </div>
+      )}
 
       {/* Message Stream */}
       <div className="flex-1 overflow-y-auto bg-white">
