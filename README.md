@@ -1,8 +1,8 @@
-# ProCert
+# ProCert — AWS Certification Study Platform
 
 Serverless RAG study platform for AWS certification preparation. Upload exam guides and practice question PDFs to S3 to index them into OpenSearch Serverless, ask certification-scoped questions powered by Amazon Bedrock, generate adaptive quizzes, and track exam readiness in a Next.js web app.
 
-*Originally built during my Summer 2025 cloud engineering internship, then refactored with offline unit tests, a consolidated single-bucket CDK stack, and a standalone interactive demo for public release.*
+*Originally built in summer 2025 during my AWS Professional Services internship as an internal tool for AWS engineers preparing for certifications. Refactored in December 2026 for public release with offline unit tests, a single-bucket CDK stack, and a standalone demo.*
 
 [![CI](https://github.com/Sinay10/ProCert/actions/workflows/ci.yml/badge.svg)](https://github.com/Sinay10/ProCert/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/demo-live%20on%20Vercel-000000?logo=vercel)](https://procert-omega.vercel.app)
