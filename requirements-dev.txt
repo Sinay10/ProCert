@@ -1,0 +1,14 @@
+-r requirements.txt
+
+# What the Lambdas import at runtime
+boto3
+opensearch-py>=2.4,<3
+pypdf
+langchain-text-splitters
+numpy
+scikit-learn
+
+# Tests and lint
+pytest>=8
+moto[dynamodb,s3]>=5
+ruff

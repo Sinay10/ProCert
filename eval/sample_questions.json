@@ -1,0 +1,92 @@
+[
+  {
+    "id": "saa-01",
+    "certification": "SAA",
+    "question": "How do you give EC2 instances in a private subnet access to Amazon S3 without routing traffic through a NAT gateway?",
+    "expected_terms": ["gateway endpoint", "vpc endpoint", "s3"]
+  },
+  {
+    "id": "saa-02",
+    "certification": "SAA",
+    "question": "Which S3 storage class is best for data with unknown or changing access patterns?",
+    "expected_terms": ["intelligent-tiering", "s3"]
+  },
+  {
+    "id": "saa-03",
+    "certification": "SAA",
+    "question": "What is the difference between an Application Load Balancer and a Network Load Balancer?",
+    "expected_terms": ["layer 7", "layer 4", "tcp", "http"]
+  },
+  {
+    "id": "saa-04",
+    "certification": "SAA",
+    "question": "How does Amazon RDS Multi-AZ improve availability compared to Read Replicas?",
+    "expected_terms": ["synchronous", "failover", "standby"]
+  },
+  {
+    "id": "dva-01",
+    "certification": "DVA",
+    "question": "How does DynamoDB handle strongly consistent reads versus eventually consistent reads?",
+    "expected_terms": ["consistentread", "rcu", "eventual"]
+  },
+  {
+    "id": "dva-02",
+    "certification": "DVA",
+    "question": "What happens to a failed message in an Amazon SQS queue when a dead-letter queue is configured?",
+    "expected_terms": ["maxreceivecount", "redrive", "dlq"]
+  },
+  {
+    "id": "dva-03",
+    "certification": "DVA",
+    "question": "How can you reduce cold start latency for AWS Lambda functions?",
+    "expected_terms": ["provisioned concurrency", "cold start", "initialization"]
+  },
+  {
+    "id": "ccp-01",
+    "certification": "CCP",
+    "question": "Under the AWS Shared Responsibility Model, who is responsible for patching the guest OS on an EC2 instance?",
+    "expected_terms": ["customer", "shared responsibility", "guest"]
+  },
+  {
+    "id": "ccp-02",
+    "certification": "CCP",
+    "question": "What is the difference between an AWS Region and an Availability Zone?",
+    "expected_terms": ["data center", "isolated", "geographic"]
+  },
+  {
+    "id": "scs-01",
+    "certification": "SCS",
+    "question": "How do AWS Organizations Service Control Policies interact with IAM identity policies?",
+    "expected_terms": ["guardrail", "explicit deny", "maximum"]
+  },
+  {
+    "id": "scs-02",
+    "certification": "SCS",
+    "question": "What is the difference between AWS KMS symmetric keys and envelope encryption?",
+    "expected_terms": ["data key", "kms", "plaintext"]
+  },
+  {
+    "id": "ans-01",
+    "certification": "ANS",
+    "question": "Why does VPC peering not support transitive routing, and what service solves hub-and-spoke connectivity?",
+    "expected_terms": ["transit gateway", "transitive", "peering"]
+  },
+  {
+    "id": "ans-02",
+    "certification": "ANS",
+    "question": "How does AWS Direct Connect Gateway allow connecting on-premises networks to VPCs across multiple Regions?",
+    "expected_terms": ["virtual private gateway", "bgp", "direct connect"]
+  },
+  {
+    "id": "dop-01",
+    "certification": "DOP",
+    "question": "How do blue/green deployments in AWS CodeDeploy minimize downtime during rollouts?",
+    "expected_terms": ["traffic shifting", "rollback", "target group"]
+  },
+  {
+    "id": "soa-01",
+    "certification": "SOA",
+    "question": "How can AWS Systems Manager Session Manager replace SSH bastion hosts for EC2 administration?",
+    "expected_terms": ["ssm agent", "iam", "port 22"]
+  }
+]

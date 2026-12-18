@@ -1,0 +1,4 @@
+# boto3 is provided by the Lambda runtime
+opensearch-py>=2.4,<3
+pypdf>=4
+langchain-text-splitters>=0.2
